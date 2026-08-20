@@ -1,13 +1,12 @@
-type PromiseLike<T> = T | Promise<T>;
 const KEYLESS = Symbol("keyless");
 
 export default <T = any>(
-  getValueToCache: ((key: string) => PromiseLike<T>) | (() => PromiseLike<T>),
+  getValueToCache: ((key: string) => T) | (() => T),
   secondsUntilRefresh: number = Infinity
 ) => {
   const cache: any = {};
   return {
-    get: async (key?: string): Promise<T> => {
+    get: (key?: string): T => {
       const accessor = key || KEYLESS;
 
       if (accessor in cache) {
